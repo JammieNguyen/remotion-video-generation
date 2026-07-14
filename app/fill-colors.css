@@ -1,0 +1,68 @@
+/*
+ * SVG fill color palette shared by the icon components.
+ *
+ * This is plain CSS (no Tailwind directives) so it can be imported into BOTH:
+ *  - the Next.js app / <Player> preview (via app/layout.tsx), and
+ *  - the isolated Remotion render bundle (via remotion/Root.tsx).
+ *
+ * The Remotion render bundle produced by bundle() does not include
+ * globals.css, so these classes must live in a file the render entry imports
+ * directly, otherwise SVG fills fall back to black in the exported video.
+ */
+.fill-white {
+  fill: #fff;
+}
+.fill-greenest-green {
+  fill: #39ce03;
+}
+.fill-red {
+  fill: #e80000;
+}
+.fill-dark-chocolate-brown {
+  fill: #342221;
+}
+.fill-blue-alpine {
+  fill: #2270e4;
+}
+.fill-tech-blue {
+  fill: #2c6fea;
+}
+.fill-pale-persimmon {
+  fill: #eeb693;
+}
+.fill-peachy-peach {
+  fill: #f2bc98;
+}
+.fill-bluest-blue {
+  fill: #0674e9;
+}
+.fill-none {
+  fill: none;
+}
+.fill-silvery-white {
+  fill: #e5e4e4;
+}
+.fill-vibrant-green {
+  fill: #3ad300;
+}
+.fill-winter-blue {
+  fill: #273856;
+}
+.fill-shiny-green {
+  fill: #55cd46;
+}
+.fill-pastel-leather {
+  fill: #dc9868;
+}
+.fill-kali {
+  fill: #00011d;
+}
+.fill-harper {
+  fill: #d8966d;
+}
+.fill-sterling-silver {
+  fill: #e2e4e6;
+}
+.fill-orange-peach {
+  fill: #edb794;
+}
