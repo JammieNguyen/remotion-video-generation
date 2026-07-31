@@ -3,6 +3,8 @@ import {
   AbsoluteFill,
   continueRender,
   delayRender,
+  Img,
+  interpolate,
   Sequence,
   staticFile,
   useCurrentFrame,
@@ -53,19 +55,35 @@ export const audioList: AudioItem[] = [
   },
 ];
 
+const BackgroundVideoSrc = staticFile('background_still.png');
+
 // Fixed lengths for the intro and outro frames (in frames)
 const FIRST_FRAME_START = -5;
 const FIRST_FRAME_DURATION = 250;
 const SECOND_FRAME_START = 235;
-const THIRD_FRAME_DURATION = 480;
+const THIRD_FRAME_DURATION = 1000;
 // Fallback used until the audio durations have been measured
 const DEFAULT_SECOND_FRAME_DURATION = 1280;
 
 // Inner component consumes the context for the header bar
 const Header: React.FC = () => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
-  const { t } = useLanguage();
+  const { durationInFrames, fps } = useVideoConfig();
+  const { t, lang } = useLanguage();
+
+  const opacity = interpolate(frame, [0, 25], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const translateY = interpolate(frame, [0, 25], [-72, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  const segmentsOf = (text: string) =>
+    lang === "en"
+      ? text.replace(/\s+/g, " ").trim().split(" ")
+      : Array.from(text.replace(/\s+/g, "").trim());
 
   return (
     <div
@@ -76,7 +94,7 @@ const Header: React.FC = () => {
         display: "flex",
         backgroundColor: "#0c55a9",
         color: "white",
-        fontSize: "18px",
+        fontSize: "24px",
         fontWeight: "500",
         paddingTop: "20px",
         paddingLeft: "40px",
@@ -84,6 +102,8 @@ const Header: React.FC = () => {
         textAlign: "center",
         alignItems: "center",
         justifyContent: "center",
+        opacity,
+        transform: `translateY(${translateY}px)`,
       }}
     >
       <div
@@ -96,7 +116,36 @@ const Header: React.FC = () => {
           width: `${(frame / durationInFrames) * 100}%`,
         }}
       />
-      <p>{t.header}</p>
+      <p style={{ margin: 0, padding: 0 }}>
+        {segmentsOf(t.header).map((word, wordIndex, arr) => {
+          const wordDelay = fps + wordIndex * 0.2;
+          const wordOpacity = interpolate(
+            frame - wordDelay,
+            [0, 10],
+            [0, 1],
+            {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            },
+          );
+
+          return (
+            <span
+              key={wordIndex}
+              style={{
+                display: "inline-block",
+                opacity: wordOpacity,
+                marginRight:
+                  lang === "en" && wordIndex < arr.length - 1
+                    ? "0.35rem"
+                    : "0",
+              }}
+            >
+              {word}
+            </span>
+          );
+        })}
+      </p>
     </div>
   );
 };
@@ -216,6 +265,8 @@ export const EnglishAdvertisement: React.FC<EnglishAdvertisementProps> = ({
         }}
       >
         <Header />
+        <Img style={{ height: "100%", position: "absolute", top: 0, left: 0, objectFit: "cover" }} src={BackgroundVideoSrc} />
+
         <Sequence
           durationInFrames={timingConfig.firstFrameDuration}
           from={timingConfig.firstFrameStart}

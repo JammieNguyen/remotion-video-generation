@@ -1,7 +1,9 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import Icon1 from "./icons/Icon1";
 import { useLanguage } from "../../locales/LanguageContext";
+
+const LogoSrc = staticFile('standard_chartered.png');
 
 const ThirdFrame: React.FC = () => {
   const frame = useCurrentFrame();
@@ -39,23 +41,16 @@ const ThirdFrame: React.FC = () => {
         }}
       >
         <Icon1 />
-        <p
+        <div
           style={{
-            fontSize: "12rem",
-            fontWeight: "500",
-            lineHeight: "1",
-            margin: 0,
-            padding: 0,
-            zIndex: 10,
             opacity: interpolate(frame, [0, 30, 45], [0, 0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             }),
-            fontFamily: "Roboto",
           }}
         >
-          standard chartered
-        </p>
+          <Img src={LogoSrc} alt="Logo" />
+        </div>
       </div>
       <div
         style={{
@@ -152,7 +147,7 @@ const ThirdFrame: React.FC = () => {
             opacity: interpolate(
               frame,
               [0, 370, 390, 480, 500],
-              [0, 0, 1, 1, 0],
+              [0, 0, 1, 1, 1],
               {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",

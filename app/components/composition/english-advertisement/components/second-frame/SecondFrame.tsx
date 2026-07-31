@@ -38,9 +38,9 @@ const SecondFrame: React.FC<SecondFrameProps> = ({
 
   // Visual stage timings scale proportionally with the (dynamic) duration
   const STAGE = {
-    1: Math.ceil(secondFrameDuration * 0.39),
-    2: Math.ceil(secondFrameDuration * 0.39),
-    3: Math.ceil(secondFrameDuration * 0.71),
+    1: Math.ceil(secondFrameDuration * 0.35),
+    2: Math.ceil(secondFrameDuration * 0.35),
+    3: Math.ceil(secondFrameDuration * 0.65),
   };
 
   // Each audio clip's length in frames. Before the real durations are
@@ -160,7 +160,7 @@ const SecondFrame: React.FC<SecondFrameProps> = ({
         </svg>
       </div>
       <FirstStage stageTiming={STAGE[1]} />
-      <SecondStage stageTiming={STAGE[2]} stageEnding={STAGE[3]} />
+      <SecondStage stageTiming={STAGE[1]} stageEnding={STAGE[3]} />
       <ThirdStage
         stageTiming={STAGE[3]}
         targetLevel={targetLevel}
@@ -191,7 +191,7 @@ const SecondFrame: React.FC<SecondFrameProps> = ({
           minHeight: "80px",
           backgroundColor: "#292929",
           color: "white",
-          fontSize: "20px",
+          fontSize: "24px",
           fontWeight: "500",
           padding: "10px",
           textAlign: "center",

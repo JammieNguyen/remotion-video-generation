@@ -5,6 +5,8 @@ import {
   useCurrentFrame,
   useVideoConfig,
   interpolate,
+  Img,
+  staticFile,
 } from "remotion";
 
 export interface VideoProps {
@@ -18,6 +20,7 @@ export const VideoComposition: React.FC<VideoProps> = ({
   subtitle,
   color,
 }) => {
+  const BackgroundVideoSrc = staticFile('background_still.png');
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
 
@@ -41,7 +44,6 @@ export const VideoComposition: React.FC<VideoProps> = ({
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: color,
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -49,6 +51,7 @@ export const VideoComposition: React.FC<VideoProps> = ({
         fontFamily: "Arial, sans-serif",
       }}
     >
+      <Img style={{ zIndex: 999, width: "100%", height: "100%", position: "absolute" }} src={BackgroundVideoSrc} />
       <div
         style={{
           opacity: titleOpacity,

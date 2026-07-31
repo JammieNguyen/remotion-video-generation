@@ -18,6 +18,8 @@ const FirstFrame = (props: Props) => {
   // separators, so animate character by character instead.
   const segmentsOf = (text: string) =>
     lang === "en" ? text.split(" ") : Array.from(text);
+  const segmentsOfUnit = (text: string) =>
+    lang === "en" ? text.split("") : Array.from(text);
 
   const startDelay = 245 - fps;
   const progress = spring({
@@ -154,13 +156,13 @@ const FirstFrame = (props: Props) => {
           }}
         >
           {segmentsOf(t.firstFrame.title).map((word, wordIndex) => {
-            const wordDelay = wordIndex * 2; // frames between segments for title
+            const wordDelay = wordIndex * 5; // More separated: 5 frames delay between segments
 
-            // Keep spring animation for title
+            // Keep spring animation for title - moves faster (higher stiffness)
             const wordProgress = spring({
               fps,
               frame: frame - wordDelay,
-              config: { damping: 12, stiffness: 70 },
+              config: { damping: 15, stiffness: 120 },
               delay: 5,
             });
 
@@ -353,68 +355,38 @@ const FirstFrame = (props: Props) => {
           }}
         >
           {frame < 150
-            ? segmentsOf(t.firstFrame.line4).map((word, wordIndex, arr) => {
-                const wordDelay = wordIndex * 6; // 6 frames between segments
+            ? <div>
+              {
+                segmentsOfUnit(t.firstFrame.line4).map((word, wordIndex, arr) => {
+                  const wordDelay = wordIndex * 3; // 6 frames between segments
 
-                // Spring animation for entrance like title
-                const entranceProgress = spring({
-                  fps,
-                  frame: frame - SHOW_OTHERS - wordDelay,
-                  config: { damping: 12, stiffness: 100 },
-                });
-
-                // Spring animation for exit
-                const exitProgress = spring({
-                  fps,
-                  frame: frame - 120 - wordDelay,
-                  config: { damping: 12, stiffness: 100 },
-                });
-
-                const wordProgress = entranceProgress - exitProgress;
-
-                // Scale starts large (1.4x) and shrinks to normal (1.0x) with spring
-                const scale = interpolate(entranceProgress, [0, 1], [1.4, 1.0]);
-
-                return (
-                  <span
-                    key={wordIndex}
-                    style={{
-                      display: "inline-block",
-                      fontSize: "7rem",
-                      transform: `scale(${scale})`,
-                      opacity: Math.max(0, wordProgress),
-                      marginRight:
-                        lang === "en" && wordIndex < arr.length - 1
-                          ? "0.5rem"
-                          : "0",
-                    }}
-                  >
-                    {word}
-                  </span>
-                );
-              })
-            : segmentsOf(t.firstFrame.line4Replace).map(
-                (word, wordIndex, arr) => {
-                  const wordDelay = wordIndex * 4; // 4 frames between segments (faster for longer text)
-
-                  // Spring animation like title
-                  const wordProgress = spring({
+                  // Spring animation for entrance like title
+                  const entranceProgress = spring({
                     fps,
-                    frame: frame - 150 - wordDelay,
-                    config: { damping: 10, stiffness: 100 },
+                    frame: frame - SHOW_OTHERS - wordDelay,
+                    config: { damping: 12, stiffness: 100 },
                   });
 
-                  // Scale starts large (1.3x) and shrinks to normal (1.0x) with spring
-                  const scale = interpolate(wordProgress, [0, 1], [2, 1.0]);
+                  // Spring animation for exit
+                  const exitProgress = spring({
+                    fps,
+                    frame: frame - 120 - wordDelay,
+                    config: { damping: 12, stiffness: 100 },
+                  });
+
+                  const wordProgress = entranceProgress - exitProgress;
+
+                  // Scale starts large (1.4x) and shrinks to normal (1.0x) with spring
+                  const scale = interpolate(wordProgress, [0, 1], [1.4, 1.0]);
 
                   return (
                     <span
-                      key={`replacing-${wordIndex}`}
+                      key={wordIndex}
                       style={{
                         display: "inline-block",
                         fontSize: "7rem",
                         transform: `scale(${scale})`,
-                        opacity: wordProgress,
+                        opacity: Math.max(0, wordProgress),
                         marginRight:
                           lang === "en" && wordIndex < arr.length - 1
                             ? "0.5rem"
@@ -424,8 +396,42 @@ const FirstFrame = (props: Props) => {
                       {word}
                     </span>
                   );
-                },
-              )}
+                })
+              }
+            </div>
+            : segmentsOf(t.firstFrame.line4Replace).map(
+              (word, wordIndex, arr) => {
+                const wordDelay = wordIndex * 4; // 4 frames between segments (faster for longer text)
+
+                // Spring animation like title
+                const wordProgress = spring({
+                  fps,
+                  frame: frame - 150 - wordDelay,
+                  config: { damping: 10, stiffness: 100 },
+                });
+
+                // Scale starts large (1.3x) and shrinks to normal (1.0x) with spring
+                const scale = interpolate(wordProgress, [0, 1], [2, 1.0]);
+
+                return (
+                  <span
+                    key={`replacing-${wordIndex}`}
+                    style={{
+                      display: "inline-block",
+                      fontSize: "7rem",
+                      transform: `scale(${scale})`,
+                      opacity: wordProgress,
+                      marginRight:
+                        lang === "en" && wordIndex < arr.length - 1
+                          ? "0.5rem"
+                          : "0",
+                    }}
+                  >
+                    {word}
+                  </span>
+                );
+              },
+            )}
         </div>
       </div>
     </AbsoluteFill>

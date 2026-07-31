@@ -69,7 +69,6 @@ const FirstStage = ({ stageTiming }: Props) => {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: "20px",
         }}
       >
         <div
@@ -83,7 +82,7 @@ const FirstStage = ({ stageTiming }: Props) => {
         >
           <h1
             style={{
-              fontSize: "10rem",
+              fontSize: "8rem",
               fontWeight: "900",
               margin: 0,
               padding: 0,
@@ -92,7 +91,7 @@ const FirstStage = ({ stageTiming }: Props) => {
           >
             {t.secondFrame.firstStage.firstUnit}
           </h1>
-          <svg width="160" height="160" viewBox="0 0 100 100">
+          <svg width="140" height="140" viewBox="0 0 100 100">
             <polygon points="50,15 95,85 5,85" fill="#32cd32" />
           </svg>
         </div>
@@ -107,7 +106,7 @@ const FirstStage = ({ stageTiming }: Props) => {
         >
           <h1
             style={{
-              fontSize: "10rem",
+              fontSize: "8rem",
               fontWeight: "900",
               margin: 0,
               padding: 0,
@@ -116,7 +115,7 @@ const FirstStage = ({ stageTiming }: Props) => {
           >
             {t.secondFrame.firstStage.secondUnit}
           </h1>
-          <svg width="160" height="160" viewBox="0 0 100 100">
+          <svg width="140" height="140" viewBox="0 0 100 100">
             <polygon points="5,15 95,15 50,85" fill="#e80000" />
           </svg>
         </div>

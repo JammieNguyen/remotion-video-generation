@@ -33,6 +33,19 @@ const ThirdStage = ({
     config: { damping: 14 },
   });
 
+  // Dedicated spring for the number to zoom in smoothly from screen size
+  const bearishNumberScaleProgress = spring({
+    fps,
+    frame: frame - STAGE_1_START,
+    config: { damping: 20, stiffness: 90 },
+  });
+
+  const bearishNumberScale = interpolate(
+    bearishNumberScaleProgress,
+    [0, 1],
+    [20, 1.0]
+  );
+
   const bearishCounter = interpolate(
     frame,
     [STAGE_1_START, STAGE_1_START + 60],
@@ -98,7 +111,7 @@ const ThirdStage = ({
 
   const greenArrowProgress = spring({
     fps,
-    frame: frame - STAGE_2_START - 20,
+    frame: frame - STAGE_2_START - 10,
     config: {
       damping: 8, // Reduced damping for more bounce
       stiffness: 120, // Increased stiffness for snappier animation
@@ -124,7 +137,7 @@ const ThirdStage = ({
 
   const redArrowProgress = spring({
     fps,
-    frame: frame - STAGE_3_START - 20,
+    frame: frame - STAGE_3_START - 10,
     config: {
       damping: 8, // Reduced damping for more bounce
       stiffness: 120, // Increased stiffness for snappier animation
@@ -192,7 +205,7 @@ const ThirdStage = ({
           fontSize: "1.5rem",
           flexDirection: "column",
           alignItems: "center",
-          transform: `translateY(${bearishY}px) scale(${bearishProgress})`,
+          transform: `translateY(${bearishY}px)`,
         }}
       >
         <p
@@ -201,11 +214,21 @@ const ThirdStage = ({
             margin: 0,
             fontWeight: "bold",
             whiteSpace: "nowrap",
+            transform: `scale(${bearishProgress})`,
+            opacity: bearishProgress,
           }}
         >
           {t.secondFrame.thirdStage.bullish}
         </p>
-        <p style={{ fontSize: "7rem", margin: 0, fontWeight: "bold" }}>
+        <p
+          style={{
+            fontSize: "7rem",
+            margin: 0,
+            fontWeight: "bold",
+            transform: `scale(${bearishNumberScale})`,
+            opacity: bearishProgress,
+          }}
+        >
           {bearishCounter.toFixed(decimals)}
         </p>
       </div>

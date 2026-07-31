@@ -9,9 +9,9 @@ type Props = {
 };
 
 const STAGE_2_ICON = [
-  { id: 1, icon: <Icon1 /> },
-  { id: 2, icon: <Icon2 /> },
-  { id: 3, icon: <Icon3 /> },
+  { id: 0, icon: <Icon1 /> },
+  { id: 1, icon: <Icon2 /> },
+  { id: 2, icon: <Icon3 /> },
 ];
 
 const SecondStage = ({ stageTiming, stageEnding }: Props) => {
@@ -48,7 +48,7 @@ const SecondStage = ({ stageTiming, stageEnding }: Props) => {
       <div style={{ display: "flex", gap: "90px" }}>
         {STAGE_2_ICON.map((item) => {
           // Adjust delay based on the new shorter duration
-          const delay = item.id * Math.min(10, stageDuration / 25); // Scale delay with stage duration
+          const delay = item.id * 40 // Scale delay with stage duration
 
           const iconProgress = spring({
             fps,
